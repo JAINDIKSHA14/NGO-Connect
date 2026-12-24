@@ -5,6 +5,8 @@ const cookieparser=require("cookie-parser");
 const connectDB = require("./src/config/db");
 const authRoutes = require("./src/routes/authRoutes");
 const profileRoutes = require("./src/routes/profileRoutes");
+const ngoRoutes = require("./src/routes/ngoRoutes");
+const collaborationRoutes = require("./src/routes/collaborationRoutes");
 
 const app = express();
 
@@ -17,11 +19,16 @@ app.use(cors({
     credentials: true
 }));
 
+
 app.use(express.json());
 app.use(cookieparser());
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/ngos", ngoRoutes);
+app.use("/api/collaborations", collaborationRoutes);
+
+
 // Test API
 app.get("/", (req, res) => {
   res.send("NGO Connect Backend is Running!");

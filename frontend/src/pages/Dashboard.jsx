@@ -12,7 +12,9 @@ import {
   TrendingUp,
   CalendarDays,
   User,
-} from "lucide-react";
+  Building2,
+  Handshake,
+ } from "lucide-react";
 
 const Dashboard = () => {
   // Read logged-in user details
@@ -29,13 +31,43 @@ const Dashboard = () => {
     { name: "My Donations", icon: Heart },
   ];
 
-  const ngoMenu = [
-    { name: "Dashboard", icon: LayoutDashboard },
-    { name: "My Campaigns", icon: Megaphone },
-    { name: "Volunteers", icon: Users },
-    { name: "Donations", icon: Heart },
-    { name: "NGO Profile", icon: Settings },
-  ];
+        const ngoMenu = [
+  {
+    name: "Dashboard",
+    icon: LayoutDashboard,
+    path: "/dashboard",
+  },
+  {
+    name: "My Campaigns",
+    icon: Megaphone,
+    path: "/campaigns",
+  },
+  {
+    name: "Volunteers",
+    icon: Users,
+    path: "/volunteers",
+  },
+  {
+    name: "Donations",
+    icon: Heart,
+    path: "/donations",
+  },
+  {
+    name: "NGO Profile",
+    icon: Building2,
+    path: "/ngo-profile",
+  },
+  {
+    name: "Explore NGOs",
+    icon: Search,
+    path: "/explore-ngos",
+  },
+  {
+  name: "Collaborations",
+  icon: Handshake,
+  path: "/collaborations"
+},
+];
 
   const menu = isNGO ? ngoMenu : userMenu;
 
@@ -72,38 +104,43 @@ const Dashboard = () => {
           </p>
         </div>
 
-        <nav className="flex-1 p-4 space-y-2">
-          {menu.map((item) => {
-            const Icon = item.icon;
+<nav className="flex-1 p-4 space-y-2">
+  {menu.map((item) => {
+    const Icon = item.icon;
 
-            return (
-              <button
-                key={item.name}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-green-50 hover:text-green-700 transition"
-              >
-                <Icon size={20} />
-                {item.name}
-              </button>
-            );
-          })}
+    return (
+      <button
+        key={item.name}
+        onClick={() => window.location.href = item.path}
+        className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-green-50 hover:text-green-700 transition"
+      >
+        <Icon size={20} />
+        {item.name}
+      </button>
+    );
+  })}
 
-          <button
-           onClick={() => window.location.href = "/profile"}
-           className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-green-50 hover:text-green-700"
-          >
-           <User size={20} />
-            My Profile
-           </button>
+  {!isNGO && (
+    <>
+      <button
+        onClick={() => window.location.href = "/profile"}
+        className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-green-50 hover:text-green-700"
+      >
+        <User size={20} />
+        My Profile
+      </button>
 
-           <button
-           onClick={() => window.location.href = "/user-profile"}
-           className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-green-50 hover:text-green-700"
-          >
-             <User size={20} />
-             View My Profile
-           </button>
+      <button
+        onClick={() => window.location.href = "/user-profile"}
+        className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-green-50 hover:text-green-700"
+      >
+        <User size={20} />
+        View My Profile
+      </button>
+    </>
+  )}
+</nav>
 
-        </nav>
 
         <div className="p-4 border-t">
           <button
